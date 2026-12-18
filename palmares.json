@@ -341,6 +341,17 @@
       "num": "#99",
       "drivers": "Philippe Brazeau",
       "car": "Ford Mustang LMGT3"
+    },
+    {
+      "cat": "LMGT3",
+      "cls": "gold",
+      "pos": "Pro-Am",
+      "event": "Simu Nation LMGT3 Master Season 2 - Race 1",
+      "date": "",
+      "split": "",
+      "num": "",
+      "drivers": "Dan Poulin",
+      "car": "Lexus RC F LMGT3"
     }
   ]
 }
