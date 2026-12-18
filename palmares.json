@@ -314,6 +314,18 @@
       "num": "111",
       "drivers": "Philippe Brazeau",
       "car": "Ginetta G61-LT-P3 Evo"
+    },
+    {
+      "type": "course",
+      "cat": "LMP3",
+      "cls": "bronze",
+      "championnat": "OOFS Racing - Season 6 Sprint Championship",
+      "event": "Round 4 - Road Atlanta",
+      "date": "2026-10-28",
+      "split": "",
+      "num": "111",
+      "drivers": "Philippe Brazeau",
+      "car": "Ginetta G61-LT-P3 Evo"
     }
   ]
 }
