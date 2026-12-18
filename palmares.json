@@ -98,6 +98,18 @@
       "num": "263",
       "drivers": "Karl Contout & Joel Livernois",
       "car": "BMW M4 LMGT3 Evo"
+    },
+    {
+      "type": "titre",
+      "cat": "LMGT3",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 5 Endurance Championship",
+      "event": "",
+      "date": "2026-08-18",
+      "split": "",
+      "num": "438",
+      "drivers": "Karl Contout",
+      "car": "Porsche 911 LMGT3 R (992)"
     }
   ]
 }
