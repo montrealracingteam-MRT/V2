@@ -74,6 +74,18 @@
       "num": "514",
       "drivers": "Dan Poulin",
       "car": "Lamborghini Huracán LMGT3 Evo2"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 5 Endurance Championship",
+      "event": "Round 5 - COTA",
+      "date": "2026-08-13",
+      "split": "",
+      "num": "438",
+      "drivers": "Karl Contout",
+      "car": "Porsche 911 LMGT3 R (992)"
     }
   ]
 }
