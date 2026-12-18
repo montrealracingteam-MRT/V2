@@ -170,6 +170,18 @@
       "num": "99",
       "drivers": "Philippe Brazeau",
       "car": "Ford Mustang LMGT3"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "silver",
+      "championnat": "Simu Nation LMGT3 Master Season 2 - Pro Am",
+      "event": "Race 3 - Road Atlanta",
+      "date": "2026-10-22",
+      "split": "",
+      "num": "99",
+      "drivers": "Philippe Brazeau",
+      "car": "Ford Mustang LMGT3"
     }
   ]
 }
