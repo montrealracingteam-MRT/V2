@@ -230,6 +230,18 @@
       "num": "99",
       "drivers": "Philippe Brazeau",
       "car": "Ford Mustang LMGT3"
+    },
+    {
+      "type": "course",
+      "cat": "Hypercar",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 6 Endurance Championship",
+      "event": "Round 1 - Fuji",
+      "date": "2026-10-02",
+      "split": "",
+      "num": "418",
+      "drivers": "Dan Poulin",
+      "car": "BMW M Hybrid V8"
     }
   ]
 }
