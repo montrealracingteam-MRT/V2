@@ -302,6 +302,18 @@
       "num": "111",
       "drivers": "Philippe Brazeau",
       "car": "Ginetta G61-LT-P3 Evo"
+    },
+    {
+      "type": "course",
+      "cat": "LMP3",
+      "cls": "silver",
+      "championnat": "OOFS Racing - Season 6 Sprint Championship",
+      "event": "Round 3 - Laguna Seca",
+      "date": "2026-10-14",
+      "split": "",
+      "num": "111",
+      "drivers": "Philippe Brazeau",
+      "car": "Ginetta G61-LT-P3 Evo"
     }
   ]
 }
