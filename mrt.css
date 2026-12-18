@@ -917,7 +917,7 @@
 
   /* ===== PALMARÈS ===== */
   .palmares-intro{max-width:640px;margin:-6px 0 30px;color:var(--mrt-fog);font-size:15px;line-height:1.6;}
-  .palmares-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;}
+  .palmares-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;border-radius:10px;overflow:hidden;}
   .pstat{background:var(--mrt-panel);padding:30px 20px;text-align:center;
     background-image:repeating-linear-gradient(115deg,transparent 0 40px,rgba(0,87,255,0.05) 40px 42px,transparent 42px 90px);}
   .pstat-num{display:block;font-family:var(--display);font-size:64px;line-height:1;color:var(--mrt-white);}
@@ -925,32 +925,52 @@
   .palmares-toggle-wrap{text-align:center;margin-bottom:6px;}
   .palmares-detail{margin-top:26px;}
   .palmares-detail[hidden]{display:none;}
-  .palmares-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+  .palmares-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
   .pfilter{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;
     background:none;border:1px solid var(--line-strong);color:var(--mrt-fog);padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .2s;}
   .pfilter:hover{color:var(--mrt-white);}
   .pfilter.active{background:var(--mrt-blue);border-color:var(--mrt-blue);color:#fff;}
-  .palmares-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-  .result-card{display:flex;gap:16px;align-items:flex-start;background:var(--mrt-ink);border:1px solid var(--line);
-    border-left:3px solid var(--line-strong);padding:16px 18px;border-radius:4px;transition:transform .2s,border-color .2s;}
-  .result-card:hover{transform:translateY(-2px);border-left-color:var(--mrt-blue);}
+
+  /* Sections par championnat */
+  .palm-group{margin-bottom:42px;}
+  .palm-group.hidden{display:none;}
+  .palm-group-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+  .palm-group-head h3{font-family:var(--display);font-weight:400;font-size:clamp(23px,3.2vw,32px);letter-spacing:.02em;text-transform:uppercase;color:var(--mrt-white);line-height:1;}
+  .palm-group-head .pg-rule{flex:1;height:1px;background:var(--line);}
+  .palm-group-head .pg-count{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mrt-ice);white-space:nowrap;flex-shrink:0;}
+
+  /* Grille + carte résultat (sans emoji) */
+  .palmares-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .result-card{position:relative;display:flex;gap:18px;align-items:center;
+    background:linear-gradient(120deg,rgba(255,255,255,.02),transparent 55%),var(--mrt-panel);
+    border:1px solid var(--line);border-left:3px solid var(--rc-accent,var(--line-strong));
+    padding:17px 20px;border-radius:10px;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .result-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.4);}
   .result-card.hidden{display:none !important;}
-  .result-card.medal-gold{border-left-color:#E8B84B;}
-  .result-card.medal-silver{border-left-color:#C3CCE0;}
-  .result-card.medal-bronze{border-left-color:#C67C48;}
-  .result-card.medal-champ{border-left-color:#E8B84B;background:linear-gradient(120deg,rgba(232,184,75,0.10),transparent 60%),var(--mrt-ink);}
-  .result-medal{font-size:30px;line-height:1;flex-shrink:0;}
-  .result-body{flex:1;min-width:0;}
-  .result-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px;}
-  .result-pos{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mrt-ice);
-    border:1px solid var(--line-strong);border-radius:999px;padding:3px 9px;}
-  .result-event{font-family:var(--body);font-weight:700;font-size:16px;color:var(--mrt-white);}
-  .result-split{font-family:var(--mono);font-size:11px;color:var(--mrt-fog);}
-  .result-num{font-family:var(--mono);font-size:11px;color:var(--mrt-ice);margin-left:auto;background:rgba(0,87,255,0.10);padding:2px 8px;border-radius:4px;}
-  .result-date{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--mrt-fog);margin-bottom:8px;}
-  .result-drivers{font-size:14px;color:var(--mrt-white);margin-bottom:3px;}
-  .result-car{font-size:12.5px;color:var(--mrt-fog);}
-  @media (max-width:820px){.palmares-stats{grid-template-columns:repeat(2,1fr);}.pstat-num{font-size:48px;}.palmares-list{grid-template-columns:1fr;}}
+  .result-card.medal-gold{--rc-accent:#E8B84B;--rc-wash:rgba(232,184,75,.18);}
+  .result-card.medal-silver{--rc-accent:#C3CCE0;--rc-wash:rgba(195,204,224,.15);}
+  .result-card.medal-bronze{--rc-accent:#C67C48;--rc-wash:rgba(198,124,72,.18);}
+  .rc-medal{flex-shrink:0;width:52px;height:58px;display:flex;align-items:center;justify-content:center;
+    border-radius:9px;border:1px solid var(--rc-accent);
+    background:linear-gradient(160deg,var(--rc-wash,rgba(255,255,255,.06)),var(--mrt-ink));}
+  .rc-rank{font-family:var(--display);font-size:28px;line-height:1;color:var(--rc-accent);letter-spacing:.03em;}
+  .rc-body{flex:1;min-width:0;}
+  .rc-top{display:flex;align-items:center;gap:10px;margin-bottom:5px;}
+  .rc-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rc-accent);}
+  .rc-cat{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mrt-ice);
+    border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px;flex-shrink:0;}
+  .rc-title{font-family:var(--body);font-weight:700;font-size:17px;color:var(--mrt-white);line-height:1.2;margin-bottom:2px;}
+  .rc-champ{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mrt-ice);margin-bottom:9px;}
+  .rc-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mrt-fog);line-height:1.4;}
+  .rc-meta .rc-driver{color:var(--mrt-white);font-weight:600;}
+  .result-card.is-titre{border-color:rgba(232,184,75,.4);
+    background:linear-gradient(120deg,rgba(232,184,75,.14),transparent 60%),var(--mrt-panel);}
+
+  @media (max-width:820px){
+    .palmares-stats{grid-template-columns:repeat(2,1fr);}
+    .pstat-num{font-size:48px;}
+    .palmares-list{grid-template-columns:1fr;}
+  }
 
   /* ===== À PROPOS ===== */
   .about-grid{display:grid;grid-template-columns:1fr;gap:54px;align-items:start;max-width:860px;}

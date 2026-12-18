@@ -167,7 +167,10 @@
   .pl-row.drag-over{box-shadow:inset 0 2px 0 var(--mrt-blue);}
   .pl-handle{cursor:grab;color:var(--mrt-fog);font-size:15px;line-height:1;user-select:none;flex-shrink:0;padding:0 2px;}
   .pl-handle:active{cursor:grabbing;}
-  .pl-medal{font-size:22px;flex-shrink:0;line-height:1;}
+  .pl-rank{flex-shrink:0;font-family:var(--display);font-size:17px;width:40px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--line-strong);color:var(--mrt-white);}
+  .pl-rank.medal-gold{color:#E8B84B;border-color:rgba(232,184,75,.5);}
+  .pl-rank.medal-silver{color:#C3CCE0;border-color:rgba(195,204,224,.5);}
+  .pl-rank.medal-bronze{color:#C67C48;border-color:rgba(198,124,72,.5);}
   .pl-main{min-width:0;flex:1;}
   .pl-main .pl-t{font-size:14.5px;color:var(--mrt-white);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .pl-main .pl-s{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mrt-ice);margin-top:3px;}
@@ -455,42 +458,58 @@
         <div class="card-body">
 
           <div class="row2">
+            <label class="field"><span>Type de résultat</span>
+              <select id="pl-type">
+                <option value="course">Course</option>
+                <option value="titre">Classement général (championnat)</option>
+              </select>
+            </label>
             <label class="field"><span>Catégorie</span>
               <select id="pl-cat">
                 <option value="Hypercar">Hypercar</option>
                 <option value="LMP2">LMP2</option>
                 <option value="LMP3">LMP3</option>
-                <option value="LMGT3">LMGT3</option>
-                <option value="Championnats">Championnats</option>
+                <option value="LMGT3" selected>LMGT3</option>
               </select>
             </label>
-            <label class="field"><span>Médaille</span>
+          </div>
+
+          <div class="row2">
+            <label class="field"><span>Position</span>
               <select id="pl-cls">
-                <option value="gold">🥇 Or — victoire</option>
-                <option value="silver">🥈 Argent — 2ᵉ</option>
-                <option value="bronze">🥉 Bronze — 3ᵉ</option>
-                <option value="champ">🏆 Champion — titre</option>
+                <option value="gold">P1 — 1re place</option>
+                <option value="silver">P2 — 2e place</option>
+                <option value="bronze">P3 — 3e place</option>
               </select>
             </label>
+            <label class="field"><span>N° voiture</span><input type="text" id="pl-num" placeholder="#514"></label>
           </div>
 
-          <div class="row2">
-            <label class="field"><span>Position</span><input type="text" id="pl-pos" placeholder="Victoire · 2ᵉ place…"></label>
-            <label class="field"><span>N° voiture (optionnel)</span><input type="text" id="pl-num" placeholder="#514"></label>
-          </div>
-
-          <label class="field"><span>Épreuve</span><input type="text" id="pl-event" placeholder="4h de Spa"></label>
-
-          <div class="row2">
-            <label class="field"><span>Date de l'épreuve</span><input type="date" id="pl-date"></label>
-            <label class="field"><span>Split / série (optionnel)</span><input type="text" id="pl-split" placeholder="split 1/1"></label>
-          </div>
-
-          <label class="field"><span>Pilotes</span><input type="text" id="pl-drivers" placeholder="🇨🇦 Nom · 🇫🇷 Nom">
-            <p class="help">Sépare les copilotes par « · ». Chaque nom unique compte dans le compteur « Pilotes ».</p>
+          <label class="field"><span>Championnat</span>
+            <input type="text" id="pl-championnat" list="pl-champ-list" autocomplete="off" placeholder="The PRO/AM Le Mans Series by MRT">
+            <datalist id="pl-champ-list"></datalist>
+            <p class="help">Déjà saisi une fois ? Il te sera proposé automatiquement ensuite.</p>
           </label>
 
-          <label class="field"><span>Voiture</span><input type="text" id="pl-car" placeholder="Oreca 07-Gibson"></label>
+          <div id="pl-course-fields">
+            <label class="field"><span>Épreuve</span><input type="text" id="pl-event" placeholder="1h de Portimão"></label>
+          </div>
+
+          <div class="row2">
+            <label class="field"><span>Date</span><input type="date" id="pl-date"></label>
+            <label class="field" id="pl-split-wrap"><span>Split (LMU, optionnel)</span><input type="text" id="pl-split" placeholder="Split 1"></label>
+          </div>
+
+          <label class="field"><span>Pilote(s)</span>
+            <input type="text" id="pl-drivers" list="pl-drivers-list" autocomplete="off" placeholder="Karl Contout">
+            <datalist id="pl-drivers-list"></datalist>
+            <p class="help">Sépare les copilotes par « · ».</p>
+          </label>
+
+          <label class="field"><span>Voiture (modèle)</span>
+            <input type="text" id="pl-car" list="pl-car-list" autocomplete="off" placeholder="BMW M4 LMGT3 Evo">
+            <datalist id="pl-car-list"></datalist>
+          </label>
 
           <div class="actions" style="margin-top:6px;">
             <button class="btn btn-primary" id="pl-add" type="button">Ajouter au palmarès</button>
@@ -1412,11 +1431,9 @@ const PAL = {
   pilotes: 0,
   sha: null,
   editIndex: null,
-  MEDAL: { gold:'🥇', silver:'🥈', bronze:'🥉', champ:'🏆' },
   PODIUM: ['gold','silver','bronze'],
   _dragFrom: null,
 
-  // "2026-09-08" -> "8 sept. 2026" (sans décalage de fuseau)
   fmtDate(iso){
     if(!iso) return '';
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
@@ -1426,24 +1443,57 @@ const PAL = {
     catch(e){ return iso; }
   },
 
+  normalize(r){
+    const x = { type:r.type||'', cat:r.cat||'LMGT3', cls:r.cls||'gold', championnat:r.championnat||'',
+      event:r.event||'', date:r.date||'', split:r.split||'', num:r.num||'', drivers:r.drivers||'', car:r.car||'', pos:r.pos||'' };
+    if(!x.type){ x.type = (r.cls==='champ') ? 'titre' : 'course'; }
+    if(x.cls==='champ') x.cls='gold';
+    if(x.type==='titre' && !x.championnat && x.event){ x.championnat=x.event; x.event=''; }
+    if(PAL.PODIUM.indexOf(x.cls)===-1) x.cls='gold';
+    return x;
+  },
+  rank(cls){ return cls==='gold'?'P1':cls==='silver'?'P2':'P3'; },
+  label(r){
+    if(r.type==='titre') return r.cls==='gold'?'Champion':r.cls==='silver'?'Vice-champion':'3\u1d49 au g\u00e9n\u00e9ral';
+    return r.cls==='gold'?'Victoire':r.cls==='silver'?'2\u1d49 place':'3\u1d49 place';
+  },
+
   async load(){
     const c = getCfg();
     if(!c.owner || !c.repo || !c.token) return;
     try{
       const res = await ghReadJson('palmares.json');
       PAL.sha = res.sha;
-      PAL.results = (res.data && Array.isArray(res.data.results)) ? res.data.results : [];
+      const raw = (res.data && Array.isArray(res.data.results)) ? res.data.results : [];
+      PAL.results = raw.map(PAL.normalize);
       PAL.pilotes = (res.data && Number.isFinite(+res.data.pilotes)) ? +res.data.pilotes : 0;
       const inp = $('pl-pilotes-input'); if(inp) inp.value = PAL.pilotes;
+      PAL.fillDatalists();
       PAL.renderAll();
-    }catch(e){ toast('Erreur palmarès : '+e.message, 'bad'); }
+    }catch(e){ toast('Erreur palmar\u00e8s : '+e.message, 'bad'); }
+  },
+
+  fillDatalists(){
+    const uniq = (key)=>{ const out=[], seen={}; PAL.results.forEach(r=>{ const v=(r[key]||'').trim(); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()]=1; out.push(v); } }); return out.sort((a,b)=>a.localeCompare(b)); };
+    const fill = (id,vals)=>{ const dl=$(id); if(dl) dl.innerHTML = vals.map(v=>'<option value="'+escapeHtml(v)+'"></option>').join(''); };
+    const drv=[], seen={}; PAL.results.forEach(r=>String(r.drivers||'').split('\u00b7').forEach(n=>{ const v=n.trim(); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()]=1; drv.push(v);} }));
+    fill('pl-champ-list', uniq('championnat'));
+    fill('pl-drivers-list', drv.sort((a,b)=>a.localeCompare(b)));
+    fill('pl-car-list', uniq('car'));
+  },
+
+  toggleTypeFields(){
+    const course = ($('pl-type') ? $('pl-type').value : 'course') !== 'titre';
+    const cf=$('pl-course-fields'); if(cf) cf.style.display = course ? '' : 'none';
+    const sw=$('pl-split-wrap'); if(sw) sw.style.display = course ? '' : 'none';
   },
 
   readForm(){
     return {
+      type: $('pl-type') ? $('pl-type').value : 'course',
       cat: $('pl-cat').value,
       cls: $('pl-cls').value,
-      pos: $('pl-pos').value.trim(),
+      championnat: $('pl-championnat').value.trim(),
       event: $('pl-event').value.trim(),
       date: $('pl-date').value,
       split: $('pl-split').value.trim(),
@@ -1455,39 +1505,41 @@ const PAL = {
 
   resetForm(){
     PAL.editIndex = null;
-    $('pl-cat').value = 'Hypercar'; $('pl-cls').value = 'gold';
-    $('pl-pos').value=''; $('pl-event').value=''; $('pl-date').value=''; $('pl-split').value='';
+    $('pl-type').value='course'; $('pl-cat').value='LMGT3'; $('pl-cls').value='gold';
+    $('pl-championnat').value=''; $('pl-event').value=''; $('pl-date').value=''; $('pl-split').value='';
     $('pl-num').value=''; $('pl-drivers').value=''; $('pl-car').value='';
-    $('pl-form-title').textContent = 'Nouveau résultat';
-    $('pl-edit-hint').textContent = '';
-    $('pl-add').textContent = 'Ajouter au palmarès';
+    $('pl-form-title').textContent='Nouveau r\u00e9sultat';
+    $('pl-edit-hint').textContent='';
+    $('pl-add').textContent='Ajouter au palmar\u00e8s';
+    PAL.toggleTypeFields();
     PAL.renderPreview();
   },
 
   cardHtml(r){
-    const cls = PAL.MEDAL[r.cls] ? r.cls : 'bronze';
-    const medal = PAL.MEDAL[cls];
-    const dateTxt = PAL.fmtDate(r.date);
-    return `<article class="result-card medal-${cls}">
-      <div class="result-medal">${medal}</div>
-      <div class="result-body">
-        <div class="result-top">
-          ${r.pos?`<span class="result-pos">${escapeHtml(r.pos)}</span>`:''}
-          ${r.event?`<span class="result-event">${escapeHtml(r.event)}</span>`:''}
-          ${r.split?`<span class="result-split">${escapeHtml(r.split)}</span>`:''}
-          ${r.num?`<span class="result-num">${escapeHtml(r.num)}</span>`:''}
-        </div>
-        ${dateTxt?`<div class="result-date">${escapeHtml(dateTxt)}</div>`:''}
-        ${r.drivers?`<div class="result-drivers">${escapeHtml(r.drivers)}</div>`:''}
-        ${r.car?`<div class="result-car">${escapeHtml(r.car)}</div>`:''}
+    const cls = PAL.PODIUM.indexOf(r.cls)!==-1 ? r.cls : 'gold';
+    const title = r.type==='titre' ? (r.championnat||'Championnat') : (r.event||r.championnat||'\u00c9preuve');
+    const champLine = r.type==='titre' ? 'Classement g\u00e9n\u00e9ral' : (r.championnat||'');
+    const meta = [];
+    if(r.drivers) meta.push('<span class="rc-driver">'+escapeHtml(r.drivers)+'</span>');
+    const carLine = [r.num, r.car].filter(Boolean).join(' \u00b7 ');
+    if(carLine) meta.push('<span>'+escapeHtml(carLine)+'</span>');
+    const dateLine = [PAL.fmtDate(r.date), r.split].filter(Boolean).join(' \u00b7 ');
+    if(dateLine) meta.push('<span>'+escapeHtml(dateLine)+'</span>');
+    return `<article class="result-card medal-${cls}${r.type==='titre'?' is-titre':''}">
+      <div class="rc-medal"><span class="rc-rank">${PAL.rank(cls)}</span></div>
+      <div class="rc-body">
+        <div class="rc-top"><span class="rc-label">${escapeHtml(PAL.label(r))}</span>${r.cat?`<span class="rc-cat">${escapeHtml(r.cat)}</span>`:''}</div>
+        <div class="rc-title">${escapeHtml(title)}</div>
+        ${champLine?`<div class="rc-champ">${escapeHtml(champLine)}</div>`:''}
+        ${meta.length?`<div class="rc-meta">${meta.join('')}</div>`:''}
       </div>
     </article>`;
   },
 
   renderPreview(){
     const r = PAL.readForm();
-    if(!r.pos && !r.event && !r.drivers && !r.car){
-      $('pl-preview').innerHTML = '<div class="empty" style="padding:14px 0;">Remplis le formulaire pour voir l\u2019aperçu de la carte.</div>';
+    if(!r.championnat && !r.event && !r.drivers && !r.car){
+      $('pl-preview').innerHTML = '<div class="empty" style="padding:14px 0;">Remplis le formulaire pour voir l\u2019aper\u00e7u de la carte.</div>';
       return;
     }
     $('pl-preview').innerHTML = PAL.cardHtml(r);
@@ -1495,9 +1547,9 @@ const PAL = {
 
   computeStats(){
     const rs = PAL.results;
-    const victoires = rs.filter(r=>r.cls==='gold').length;
-    const podiums   = rs.filter(r=>PAL.PODIUM.indexOf(r.cls)!==-1).length;
-    const titres    = rs.filter(r=>r.cls==='champ').length;
+    const victoires = rs.filter(r=>r.type!=='titre' && r.cls==='gold').length;
+    const podiums   = rs.filter(r=>r.type!=='titre' && PAL.PODIUM.indexOf(r.cls)!==-1).length;
+    const titres    = rs.filter(r=>r.type==='titre' && r.cls==='gold').length;
     return { victoires, podiums, titres, pilotes: PAL.pilotes };
   },
 
@@ -1510,33 +1562,33 @@ const PAL = {
   },
 
   async savePilotes(){
-    const c = getCfg(); if(!c.token){ toast('Configure d’abord la connexion GitHub.','bad'); $('configBox').open=true; return; }
+    const c = getCfg(); if(!c.token){ toast('Configure d\u2019abord la connexion GitHub.','bad'); $('configBox').open=true; return; }
     const v = Math.max(0, parseInt($('pl-pilotes-input').value, 10) || 0);
     PAL.pilotes = v;
     PAL.renderCounters();
-    const btn=$('pl-pilotes-save'); const label=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>…';
+    const btn=$('pl-pilotes-save'); const label=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>\u2026';
     try{
-      const ok = await PAL.commit('Palmarès : mise à jour du nombre de pilotes');
-      if(!ok) throw new Error('écriture impossible');
-      toast('Nombre de pilotes enregistré et en ligne.','ok');
-    }catch(e){ toast('Échec : '+e.message,'bad'); }
+      const ok = await PAL.commit('Palmar\u00e8s : mise \u00e0 jour du nombre de pilotes');
+      if(!ok) throw new Error('\u00e9criture impossible');
+      toast('Nombre de pilotes enregistr\u00e9 et en ligne.','ok');
+    }catch(e){ toast('\u00c9chec : '+e.message,'bad'); }
     finally{ btn.disabled=false; btn.textContent=label; }
   },
 
   renderList(){
     const el = $('pl-list');
-    $('pl-count').textContent = PAL.results.length + ' résultat' + (PAL.results.length>1?'s':'');
-    if(!PAL.results.length){ el.innerHTML = '<div class="empty">Aucun résultat pour l\u2019instant. Ajoute le premier à gauche.</div>'; return; }
+    $('pl-count').textContent = PAL.results.length + ' r\u00e9sultat' + (PAL.results.length>1?'s':'');
+    if(!PAL.results.length){ el.innerHTML = '<div class="empty">Aucun r\u00e9sultat pour l\u2019instant. Ajoute le premier \u00e0 gauche.</div>'; return; }
     el.innerHTML = PAL.results.map((r,i)=>{
-      const cls = PAL.MEDAL[r.cls]?r.cls:'bronze';
-      const line = [r.event, r.split].filter(Boolean).join(' · ');
-      const sub  = [r.cat, PAL.fmtDate(r.date), r.pos, r.num].filter(Boolean).join(' · ');
-      const det  = [r.drivers, r.car].filter(Boolean).join(' — ');
+      const cls = PAL.PODIUM.indexOf(r.cls)!==-1?r.cls:'gold';
+      const title = r.type==='titre' ? (r.championnat||'Championnat') : (r.event||'(\u00e9preuve \u00e0 pr\u00e9ciser)');
+      const sub = [r.cat, r.type==='titre'?'Classement g\u00e9n\u00e9ral':r.championnat, PAL.fmtDate(r.date), r.split].filter(Boolean).join(' \u00b7 ');
+      const det = [r.num, r.drivers, r.car].filter(Boolean).join(' \u2014 ');
       return `<div class="pl-row" draggable="true" data-i="${i}">
-        <span class="pl-handle" title="Glisser pour réordonner">\u283F</span>
-        <span class="pl-medal">${PAL.MEDAL[cls]}</span>
+        <span class="pl-handle" title="Glisser pour r\u00e9ordonner">\u283F</span>
+        <span class="pl-rank medal-${cls}">${PAL.rank(cls)}</span>
         <div class="pl-main">
-          <div class="pl-t">${escapeHtml(line||'(épreuve à préciser)')}</div>
+          <div class="pl-t">${escapeHtml(title)}</div>
           <div class="pl-s">${escapeHtml(sub)}</div>
           <div class="pl-d">${escapeHtml(det)}</div>
         </div>
@@ -1556,48 +1608,53 @@ const PAL = {
   edit(i){
     const r = PAL.results[i]; if(!r) return;
     PAL.editIndex = i;
-    $('pl-cat').value = r.cat || 'Hypercar';
-    $('pl-cls').value = r.cls || 'gold';
-    $('pl-pos').value = r.pos || '';
+    $('pl-type').value = r.type || 'course';
+    $('pl-cat').value = r.cat || 'LMGT3';
+    $('pl-cls').value = PAL.PODIUM.indexOf(r.cls)!==-1 ? r.cls : 'gold';
+    $('pl-championnat').value = r.championnat || '';
     $('pl-event').value = r.event || '';
     $('pl-date').value = r.date || '';
     $('pl-split').value = r.split || '';
     $('pl-num').value = r.num || '';
     $('pl-drivers').value = r.drivers || '';
     $('pl-car').value = r.car || '';
-    $('pl-form-title').textContent = 'Modifier le résultat';
+    $('pl-form-title').textContent = 'Modifier le r\u00e9sultat';
     $('pl-edit-hint').textContent = '#'+(i+1);
     $('pl-add').textContent = 'Enregistrer les modifications';
+    PAL.toggleTypeFields();
     PAL.renderPreview();
     window.scrollTo({ top:0, behavior:'smooth' });
   },
 
   async remove(i){
     const r = PAL.results[i]; if(!r) return;
-    if(!confirm('Supprimer ce résultat ?\n\n'+[r.pos, r.event].filter(Boolean).join(' — '))) return;
+    if(!confirm('Supprimer ce r\u00e9sultat ?\n\n'+[r.championnat, r.event].filter(Boolean).join(' \u2014 '))) return;
     PAL.results.splice(i,1);
     if(PAL.editIndex===i) PAL.resetForm();
+    PAL.fillDatalists();
     PAL.renderAll();
-    const ok = await PAL.commit('Palmarès : suppression d\u2019un résultat');
-    if(ok) toast('Résultat supprimé et retiré du site.','ok');
+    const ok = await PAL.commit('Palmar\u00e8s : suppression d\u2019un r\u00e9sultat');
+    if(ok) toast('R\u00e9sultat supprim\u00e9 et retir\u00e9 du site.','ok');
   },
 
   async addOrUpdate(){
     const c = getCfg(); if(!c.token){ toast('Configure d\u2019abord la connexion GitHub.','bad'); $('configBox').open=true; return; }
     const r = PAL.readForm();
-    if(!r.pos || !r.event || !r.drivers || !r.car){
-      toast('Position, épreuve, pilotes et voiture sont obligatoires.','bad'); return;
+    if(r.type==='titre'){
+      if(!r.championnat || !r.drivers){ toast('Pour un titre : championnat et pilote(s) sont requis.','bad'); return; }
+    } else {
+      if(!r.event || !r.drivers || !r.car){ toast('Pour une course : \u00e9preuve, pilote(s) et voiture sont requis.','bad'); return; }
     }
-    const btn=$('pl-add'); const label=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>Enregistrement…';
+    const btn=$('pl-add'); const label=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>Enregistrement\u2026';
     try{
       const editing = (PAL.editIndex!==null && PAL.results[PAL.editIndex]);
       if(editing) PAL.results[PAL.editIndex] = r;
       else PAL.results.push(r);
-      const ok = await PAL.commit(editing?'Palmarès : modification d\u2019un résultat':'Palmarès : nouveau résultat');
-      if(!ok) throw new Error('écriture de palmares.json impossible');
-      toast(editing?'Modifications enregistrées et en ligne.':'Résultat ajouté et en ligne.','ok');
-      PAL.resetForm(); PAL.renderAll();
-    }catch(e){ toast('Échec : '+e.message,'bad'); }
+      const ok = await PAL.commit(editing?'Palmar\u00e8s : modification d\u2019un r\u00e9sultat':'Palmar\u00e8s : nouveau r\u00e9sultat');
+      if(!ok) throw new Error('\u00e9criture de palmares.json impossible');
+      toast(editing?'Modifications enregistr\u00e9es et en ligne.':'R\u00e9sultat ajout\u00e9 et en ligne.','ok');
+      PAL.resetForm(); PAL.fillDatalists(); PAL.renderAll();
+    }catch(e){ toast('\u00c9chec : '+e.message,'bad'); }
     finally{ btn.disabled=false; btn.textContent=label; }
   },
 
@@ -1621,20 +1678,22 @@ const PAL = {
         const moved = PAL.results.splice(from,1)[0];
         PAL.results.splice(to,0,moved);
         PAL.renderAll();
-        const ok = await PAL.commit('Palmarès : réordonnancement');
-        if(ok) toast('Ordre mis à jour et en ligne.','ok');
+        const ok = await PAL.commit('Palmar\u00e8s : r\u00e9ordonnancement');
+        if(ok) toast('Ordre mis \u00e0 jour et en ligne.','ok');
       });
     });
   }
 };
 
-['pl-cat','pl-cls','pl-pos','pl-event','pl-date','pl-split','pl-num','pl-drivers','pl-car'].forEach(id=>{
+['pl-type','pl-cat','pl-cls','pl-championnat','pl-event','pl-date','pl-split','pl-num','pl-drivers','pl-car'].forEach(id=>{
   const el=$(id);
   if(el){ el.addEventListener('input', PAL.renderPreview); el.addEventListener('change', PAL.renderPreview); }
 });
+$('pl-type').addEventListener('change', PAL.toggleTypeFields);
 $('pl-add').addEventListener('click', ()=>PAL.addOrUpdate());
 $('pl-reset').addEventListener('click', ()=>PAL.resetForm());
 $('pl-pilotes-save').addEventListener('click', ()=>PAL.savePilotes());
+PAL.toggleTypeFields();
 PAL.renderPreview();
 
 

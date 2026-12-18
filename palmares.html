@@ -124,7 +124,7 @@
   <!-- DÉTAIL : filtres + liste -->
   <div class="palmares-detail" id="palmDetail" hidden>
     <div class="palmares-filters" id="palmFilters"></div>
-    <div class="palmares-list" id="palmList"></div>
+    <div id="palmList"></div>
   </div>
 
   <!-- ÉTAT VIDE -->
@@ -207,149 +207,107 @@
   /* ---------- Palmarès ---------- */
   (function(){
     'use strict';
+    var CAT_ORDER = ['Hypercar','LMP2','LMP3','LMGT3'];
+    var PODIUM = ['gold','silver','bronze'];
 
-    var MEDAL = { gold:'🥇', silver:'🥈', bronze:'🥉', champ:'🏆' };
-    var CAT_ORDER = ['Hypercar','LMP2','LMP3','LMGT3','Championnats'];
-    var PODIUM_CLS = ['gold','silver','bronze'];
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+    function countUp(el,target){ if(target<=0){el.textContent='0';return;} var dur=900,start=null; function step(ts){ if(start===null)start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3); el.textContent=Math.round(e*target); if(p<1)requestAnimationFrame(step); else el.textContent=target; } requestAnimationFrame(step); }
+    function fmtDate(iso){ if(!iso) return ''; var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso); if(!m) return iso; var d=new Date(+m[1],+m[2]-1,+m[3]); try{ return new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'short',year:'numeric'}).format(d);}catch(e){return iso;} }
 
-    function esc(s){
-      return String(s==null?'':s).replace(/[&<>"']/g, function(c){
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-      });
+    function normalize(r){
+      var x={type:r.type||'',cat:r.cat||'',cls:r.cls||'gold',championnat:r.championnat||'',event:r.event||'',date:r.date||'',split:r.split||'',num:r.num||'',drivers:r.drivers||'',car:r.car||'',pos:r.pos||''};
+      if(!x.type){ x.type=(r.cls==='champ')?'titre':'course'; }
+      if(x.cls==='champ') x.cls='gold';
+      if(x.type==='titre' && !x.championnat && x.event){ x.championnat=x.event; x.event=''; }
+      if(PODIUM.indexOf(x.cls)===-1) x.cls='gold';
+      return x;
     }
-
-    function countUp(el, target){
-      if(target <= 0){ el.textContent = '0'; return; }
-      var dur = 900, start = null;
-      function step(ts){
-        if(start === null) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target);
-        if(p < 1) requestAnimationFrame(step);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(step);
-    }
-
-    // "2026-09-08" -> "8 sept. 2026" (sans décalage de fuseau)
-    function fmtDate(iso){
-      if(!iso) return '';
-      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-      if(!m) return iso;
-      var d = new Date(+m[1], +m[2]-1, +m[3]);
-      try{ return new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'short',year:'numeric'}).format(d); }
-      catch(e){ return iso; }
-    }
-
-    function sortedCats(results){
-      var present = {};
-      results.forEach(function(r){ if(r.cat) present[r.cat] = true; });
-      return Object.keys(present).sort(function(a,b){
-        var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
-        if(ia === -1) ia = 99; if(ib === -1) ib = 99;
-        return ia - ib || a.localeCompare(b);
-      });
-    }
-
-    function renderFilters(cats){
-      var wrap = document.getElementById('palmFilters');
-      wrap.innerHTML = '';
-      var all = [{v:'', label:'Tous'}].concat(cats.map(function(c){ return {v:c, label:c}; }));
-      all.forEach(function(f, i){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pfilter' + (i === 0 ? ' active' : '');
-        b.textContent = f.label;
-        b.dataset.cat = f.v;
-        b.addEventListener('click', function(){
-          wrap.querySelectorAll('.pfilter').forEach(function(x){ x.classList.remove('active'); });
-          b.classList.add('active');
-          applyFilter(f.v);
-        });
-        wrap.appendChild(b);
-      });
-    }
-
-    function applyFilter(cat){
-      document.querySelectorAll('#palmList .result-card').forEach(function(card){
-        var show = !cat || card.dataset.cat === cat;
-        card.classList.toggle('hidden', !show);
-      });
+    function rank(cls){ return cls==='gold'?'P1':cls==='silver'?'P2':'P3'; }
+    function label(r){
+      if(r.pos) return r.pos;
+      if(r.type==='titre') return r.cls==='gold'?'Champion':r.cls==='silver'?'Vice-champion':'3\u1d49 au g\u00e9n\u00e9ral';
+      return r.cls==='gold'?'Victoire':r.cls==='silver'?'2\u1d49 place':'3\u1d49 place';
     }
 
     function cardHtml(r){
-      var cls = MEDAL[r.cls] ? r.cls : 'bronze';
-      var medal = MEDAL[cls];
-      return '<article class="result-card medal-' + cls + '" data-cat="' + esc(r.cat || '') + '">' +
-        '<div class="result-medal">' + medal + '</div>' +
-        '<div class="result-body">' +
-          '<div class="result-top">' +
-            (r.pos ? '<span class="result-pos">' + esc(r.pos) + '</span>' : '') +
-            (r.event ? '<span class="result-event">' + esc(r.event) + '</span>' : '') +
-            (r.split ? '<span class="result-split">' + esc(r.split) + '</span>' : '') +
-            (r.num ? '<span class="result-num">' + esc(r.num) + '</span>' : '') +
-          '</div>' +
-          (fmtDate(r.date) ? '<div class="result-date">' + esc(fmtDate(r.date)) + '</div>' : '') +
-          (r.drivers ? '<div class="result-drivers">' + esc(r.drivers) + '</div>' : '') +
-          (r.car ? '<div class="result-car">' + esc(r.car) + '</div>' : '') +
-        '</div>' +
+      var title = r.type==='titre' ? (r.championnat||'Championnat') : (r.event||r.championnat||'\u00c9preuve');
+      var champLine = r.type==='titre' ? 'Classement g\u00e9n\u00e9ral' : (r.championnat||'');
+      var meta=[];
+      if(r.drivers) meta.push('<span class="rc-driver">'+esc(r.drivers)+'</span>');
+      var carLine=[r.num,r.car].filter(Boolean).join(' \u00b7 ');
+      if(carLine) meta.push('<span>'+esc(carLine)+'</span>');
+      var dateLine=[fmtDate(r.date),r.split].filter(Boolean).join(' \u00b7 ');
+      if(dateLine) meta.push('<span>'+esc(dateLine)+'</span>');
+      return '<article class="result-card medal-'+r.cls+(r.type==='titre'?' is-titre':'')+'" data-cat="'+esc(r.cat)+'">'+
+        '<div class="rc-medal"><span class="rc-rank">'+rank(r.cls)+'</span></div>'+
+        '<div class="rc-body">'+
+          '<div class="rc-top"><span class="rc-label">'+esc(label(r))+'</span>'+(r.cat?'<span class="rc-cat">'+esc(r.cat)+'</span>':'')+'</div>'+
+          '<div class="rc-title">'+esc(title)+'</div>'+
+          (champLine?'<div class="rc-champ">'+esc(champLine)+'</div>':'')+
+          (meta.length?'<div class="rc-meta">'+meta.join('')+'</div>':'')+
+        '</div>'+
       '</article>';
     }
 
-    function renderList(results){
-      document.getElementById('palmList').innerHTML = results.map(cardHtml).join('');
+    function sortedCats(results){ var p={}; results.forEach(function(r){ if(r.cat)p[r.cat]=true;}); return Object.keys(p).sort(function(a,b){var ia=CAT_ORDER.indexOf(a),ib=CAT_ORDER.indexOf(b); if(ia===-1)ia=99; if(ib===-1)ib=99; return ia-ib||a.localeCompare(b);}); }
+
+    function renderGroups(results){
+      var host=document.getElementById('palmList'); var html='';
+      var titres=results.filter(function(r){return r.type==='titre';});
+      var courses=results.filter(function(r){return r.type!=='titre';});
+      if(titres.length){
+        html+='<section class="palm-group"><div class="palm-group-head"><h3>Titres &amp; championnats</h3><span class="pg-rule"></span><span class="pg-count">'+titres.length+' r\u00e9sultat'+(titres.length>1?'s':'')+'</span></div><div class="palmares-list">'+titres.map(cardHtml).join('')+'</div></section>';
+      }
+      var order=[],groups={};
+      courses.forEach(function(r){ var k=r.championnat||'Autres courses'; if(!groups[k]){groups[k]=[];order.push(k);} groups[k].push(r); });
+      order.forEach(function(k){ var items=groups[k];
+        html+='<section class="palm-group"><div class="palm-group-head"><h3>'+esc(k)+'</h3><span class="pg-rule"></span><span class="pg-count">'+items.length+' course'+(items.length>1?'s':'')+'</span></div><div class="palmares-list">'+items.map(cardHtml).join('')+'</div></section>';
+      });
+      host.innerHTML=html;
     }
 
-    function showEmpty(){
-      document.getElementById('palmLoading').hidden = true;
-      document.getElementById('palmEmpty').hidden = false;
-      observeReveals();
+    function applyFilter(cat){
+      document.querySelectorAll('#palmList .result-card').forEach(function(card){ card.classList.toggle('hidden', !!cat && card.dataset.cat!==cat); });
+      document.querySelectorAll('#palmList .palm-group').forEach(function(sec){ sec.classList.toggle('hidden', !sec.querySelector('.result-card:not(.hidden)')); });
     }
+
+    function renderFilters(cats){
+      var wrap=document.getElementById('palmFilters'); wrap.innerHTML='';
+      var all=[{v:'',label:'Tous'}].concat(cats.map(function(c){return {v:c,label:c};}));
+      all.forEach(function(f,i){ var b=document.createElement('button'); b.type='button'; b.className='pfilter'+(i===0?' active':''); b.textContent=f.label; b.dataset.cat=f.v;
+        b.addEventListener('click',function(){ wrap.querySelectorAll('.pfilter').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); applyFilter(f.v); });
+        wrap.appendChild(b); });
+    }
+
+    function showEmpty(){ document.getElementById('palmLoading').hidden=true; document.getElementById('palmEmpty').hidden=false; observeReveals(); }
 
     function render(results, pilotes){
-      document.getElementById('palmLoading').hidden = true;
-
+      document.getElementById('palmLoading').hidden=true;
       if(!results.length && !pilotes){ showEmpty(); return; }
-
-      var victoires = results.filter(function(r){ return r.cls === 'gold'; }).length;
-      var podiums   = results.filter(function(r){ return PODIUM_CLS.indexOf(r.cls) !== -1; }).length;
-      var titres    = results.filter(function(r){ return r.cls === 'champ'; }).length;
-
-      var stats = document.getElementById('palmStats');
-      var toggleWrap = document.getElementById('palmToggleWrap');
-      stats.hidden = false;
-      toggleWrap.hidden = false;
-
-      countUp(document.getElementById('statVictoires'), victoires);
-      countUp(document.getElementById('statPodiums'), podiums);
-      countUp(document.getElementById('statTitres'), titres);
-      countUp(document.getElementById('statPilotes'), pilotes);
-
+      var victoires=results.filter(function(r){return r.type!=='titre'&&r.cls==='gold';}).length;
+      var podiums=results.filter(function(r){return r.type!=='titre'&&PODIUM.indexOf(r.cls)!==-1;}).length;
+      var titres=results.filter(function(r){return r.type==='titre'&&r.cls==='gold';}).length;
+      document.getElementById('palmStats').hidden=false;
+      document.getElementById('palmToggleWrap').hidden=false;
+      countUp(document.getElementById('statVictoires'),victoires);
+      countUp(document.getElementById('statPodiums'),podiums);
+      countUp(document.getElementById('statTitres'),titres);
+      countUp(document.getElementById('statPilotes'),pilotes);
       renderFilters(sortedCats(results));
-      renderList(results);
+      renderGroups(results);
       observeReveals();
-
-      var detail = document.getElementById('palmDetail');
-      var toggle = document.getElementById('palmToggle');
-      var labelEl = toggle.querySelector('.label');
-      toggle.addEventListener('click', function(){
-        var open = detail.hidden;
-        detail.hidden = !open;
-        toggle.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        labelEl.textContent = open ? 'Masquer les résultats' : 'Voir tous les résultats';
-      });
+      var detail=document.getElementById('palmDetail'); var toggle=document.getElementById('palmToggle'); var labelEl=toggle.querySelector('.label');
+      toggle.addEventListener('click',function(){ var open=detail.hidden; detail.hidden=!open; toggle.classList.toggle('open',open); toggle.setAttribute('aria-expanded',String(open)); labelEl.textContent=open?'Masquer les r\u00e9sultats':'Voir tous les r\u00e9sultats'; });
     }
 
-    fetch('palmares.json', { cache: 'no-store' })
-      .then(function(res){ return res.ok ? res.json() : { results: [] }; })
+    fetch('palmares.json',{cache:'no-store'})
+      .then(function(res){ return res.ok?res.json():{results:[]}; })
       .then(function(data){
-        var results = (data && Array.isArray(data.results)) ? data.results : [];
-        var pilotes = (data && isFinite(+data.pilotes)) ? +data.pilotes : 0;
-        render(results, pilotes);
+        var results=(data&&Array.isArray(data.results))?data.results.map(normalize):[];
+        var pilotes=(data&&isFinite(+data.pilotes))?+data.pilotes:0;
+        render(results,pilotes);
       })
-      .catch(function(){ render([], 0); });
+      .catch(function(){ render([],0); });
   })();
 </script>
 </body>
