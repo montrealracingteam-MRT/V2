@@ -110,6 +110,18 @@
       "num": "438",
       "drivers": "Karl Contout",
       "car": "Porsche 911 LMGT3 R (992)"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "bronze",
+      "championnat": "Le Mans Ultimate - LM",
+      "event": "8 Hours of Daytona",
+      "date": "2026-08-28",
+      "split": "1",
+      "num": "438",
+      "drivers": "Dan Poulin & Mathieu Murray",
+      "car": "BMW M4 LMGT3 Evo"
     }
   ]
 }
