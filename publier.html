@@ -492,7 +492,7 @@
           </label>
 
           <div id="pl-course-fields">
-            <label class="field"><span>Épreuve</span><input type="text" id="pl-event" placeholder="1h de Portimão"></label>
+            <label class="field"><span>Épreuve <em style="color:var(--mrt-fog);font-style:normal;text-transform:none;letter-spacing:0;">(facultatif)</em></span><input type="text" id="pl-event" placeholder="1h de Portimão"></label>
           </div>
 
           <div class="row2">
@@ -1475,7 +1475,7 @@ const PAL = {
 
   fillDatalists(){
     const uniq = (key)=>{ const out=[], seen={}; PAL.results.forEach(r=>{ const v=(r[key]||'').trim(); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()]=1; out.push(v); } }); return out.sort((a,b)=>a.localeCompare(b)); };
-    const fill = (id,vals)=>{ const dl=$(id); if(dl) dl.innerHTML = vals.map(v=>'<option value="'+escapeHtml(v)+'"></option>').join(''); };
+    const fill = (id,vals)=>{ const dl=$(id); if(dl) dl.innerHTML = vals.map(v=>'<option value="'+escapeHtml(v).replace(/"/g,'&quot;')+'"></option>').join(''); };
     const drv=[], seen={}; PAL.results.forEach(r=>String(r.drivers||'').split('\u00b7').forEach(n=>{ const v=n.trim(); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()]=1; drv.push(v);} }));
     fill('pl-champ-list', uniq('championnat'));
     fill('pl-drivers-list', drv.sort((a,b)=>a.localeCompare(b)));
@@ -1643,7 +1643,7 @@ const PAL = {
     if(r.type==='titre'){
       if(!r.championnat || !r.drivers){ toast('Pour un titre : championnat et pilote(s) sont requis.','bad'); return; }
     } else {
-      if(!r.event || !r.drivers || !r.car){ toast('Pour une course : \u00e9preuve, pilote(s) et voiture sont requis.','bad'); return; }
+      if(!r.drivers || (!r.championnat && !r.event)){ toast('Pour une course : le pilote et au moins le championnat ou l\u2019\u00e9preuve sont requis.','bad'); return; }
     }
     const btn=$('pl-add'); const label=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>Enregistrement\u2026';
     try{
