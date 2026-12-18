@@ -122,6 +122,18 @@
       "num": "438",
       "drivers": "Dan Poulin & Mathieu Murray",
       "car": "BMW M4 LMGT3 Evo"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "silver",
+      "championnat": "Le Mans Ultimate - WEC",
+      "event": "6 Hours of COTA",
+      "date": "2026-09-13",
+      "split": "1",
+      "num": "438",
+      "drivers": "Alexandre Deb & Karl Contout",
+      "car": "Porsche 911 LMGT3 R (992)"
     }
   ]
 }
