@@ -278,6 +278,18 @@
       "num": "418",
       "drivers": "Dan Poulin",
       "car": "BMW M Hybrid V8"
+    },
+    {
+      "type": "course",
+      "cat": "LMP3",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 6 Sprint Championship",
+      "event": "Round 1 - Fuji",
+      "date": "2026-09-30",
+      "split": "",
+      "num": "111",
+      "drivers": "Philippe Brazeau",
+      "car": "Ginetta G61-LT-P3 Evo"
     }
   ]
 }
