@@ -12,6 +12,18 @@
       "num": "438",
       "drivers": "Karl Contout",
       "car": "Porsche 911 LMGT3 R (992)"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "silver",
+      "championnat": "",
+      "event": "4 Hours of Imola",
+      "date": "2026-07-12",
+      "split": "1",
+      "num": "514",
+      "drivers": "Karl Contout & Joel Livernois",
+      "car": "Porsche 911 LMGT3 R (992)"
     }
   ]
 }
