@@ -326,6 +326,18 @@
       "num": "111",
       "drivers": "Philippe Brazeau",
       "car": "Ginetta G61-LT-P3 Evo"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "bronze",
+      "championnat": "OOFS Racing - Season 6 Sprint Championship",
+      "event": "Round 5 - Lusail",
+      "date": "2026-11-04",
+      "split": "",
+      "num": "111",
+      "drivers": "Philippe Brazeau",
+      "car": "Ginetta G61-LT-P3 Evo"
     }
   ]
 }
