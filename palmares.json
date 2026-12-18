@@ -338,6 +338,18 @@
       "num": "111",
       "drivers": "Philippe Brazeau",
       "car": "Ginetta G61-LT-P3 Evo"
+    },
+    {
+      "type": "titre",
+      "cat": "LMP3",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 6 Sprint Championship",
+      "event": "",
+      "date": "2026-11-18",
+      "split": "",
+      "num": "111",
+      "drivers": "Philippe Brazeau",
+      "car": "Ginetta G61-LT-P3 Evo"
     }
   ]
 }
