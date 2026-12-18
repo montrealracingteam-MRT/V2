@@ -242,6 +242,18 @@
       "num": "418",
       "drivers": "Dan Poulin",
       "car": "BMW M Hybrid V8"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "bronze",
+      "championnat": "OOFS Racing - Season 6 Endurance Championship",
+      "event": "Round 4 - Road Atlanta",
+      "date": "2026-10-29",
+      "split": "",
+      "num": "418",
+      "drivers": "Dan Poulin",
+      "car": "BMW M Hybrid V8"
     }
   ]
 }
