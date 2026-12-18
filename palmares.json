@@ -266,6 +266,18 @@
       "num": "418",
       "drivers": "Dan Poulin",
       "car": "BMW M Hybrid V8"
+    },
+    {
+      "type": "titre",
+      "cat": "Hypercar",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 6 Endurance Championship",
+      "event": "",
+      "date": "2026-12-01",
+      "split": "",
+      "num": "418",
+      "drivers": "Dan Poulin",
+      "car": "BMW M Hybrid V8"
     }
   ]
 }
