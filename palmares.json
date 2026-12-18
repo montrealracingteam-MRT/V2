@@ -11,20 +11,20 @@
       "split": "",
       "num": "438",
       "drivers": "Karl Contout",
-      "car": "Porsche 911 LMGT3 R (992)"
+      "car": "Porsche 911 LMGT3 R (992)",
+      "pos": ""
     },
     {
       "type": "course",
       "cat": "LMGT3",
       "cls": "silver",
-      "championnat": "",
+      "championnat": "Le Mans Ultimate - ELMS",
       "event": "4 Hours of Imola",
       "date": "2026-07-12",
       "split": "1",
       "num": "514",
       "drivers": "Karl Contout & Joel Livernois",
-      "car": "Porsche 911 LMGT3 R (992)",
-      "pos": ""
+      "car": "Porsche 911 LMGT3 R (992)"
     },
     {
       "type": "course",
@@ -36,7 +36,8 @@
       "split": "",
       "num": "438",
       "drivers": "Karl Contout",
-      "car": "Porsche 911 LMGT3 R (992)"
+      "car": "Porsche 911 LMGT3 R (992)",
+      "pos": ""
     }
   ]
 }
