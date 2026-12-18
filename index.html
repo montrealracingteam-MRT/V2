@@ -581,9 +581,17 @@ const statsIo = new IntersectionObserver(entries => {
     .then(r=>r.ok?r.json():null)
     .then(data=>{
       const rs = (data && Array.isArray(data.results)) ? data.results : [];
-      const podiums   = rs.filter(r=>PODIUM.indexOf(r.cls)!==-1).length;
-      const victoires = rs.filter(r=>r.cls==='gold').length;
-      const titres    = rs.filter(r=>r.cls==='champ').length;
+      // Même logique que palmares.html : un « titre » (classement général) n'est
+      // ni une victoire ni un podium de course. Compatible avec l'ancien format (cls 'champ').
+      const norm = r => {
+        const type = r.type || (r.cls==='champ' ? 'titre' : 'course');
+        const cls  = (r.cls==='champ') ? 'gold' : r.cls;
+        return { type, cls };
+      };
+      const ns = rs.map(norm);
+      const podiums   = ns.filter(r=>r.type!=='titre' && PODIUM.indexOf(r.cls)!==-1).length;
+      const victoires = ns.filter(r=>r.type!=='titre' && r.cls==='gold').length;
+      const titres    = ns.filter(r=>r.type==='titre' && r.cls==='gold').length;
       const pilotes   = (data && isFinite(+data.pilotes)) ? +data.pilotes : 0;
       apply(podiums, victoires, titres, pilotes);
     })
