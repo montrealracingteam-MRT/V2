@@ -330,6 +330,17 @@
       "num": "",
       "drivers": "Karl Contout",
       "car": "Porsche 911 LMGT3 R"
+    },
+    {
+      "cat": "LMGT3",
+      "cls": "champ",
+      "pos": "Pro-Am Champion",
+      "event": "Simu Nation LMGT3 Master S2",
+      "date": "",
+      "split": "",
+      "num": "#99",
+      "drivers": "Philippe Brazeau",
+      "car": "Ford Mustang LMGT3"
     }
   ]
 }
