@@ -254,6 +254,18 @@
       "num": "418",
       "drivers": "Dan Poulin",
       "car": "BMW M Hybrid V8"
+    },
+    {
+      "type": "course",
+      "cat": "LMGT3",
+      "cls": "gold",
+      "championnat": "OOFS Racing - Season 6 Endurance Championship",
+      "event": "Round 6 - Monza",
+      "date": "2026-11-12",
+      "split": "",
+      "num": "418",
+      "drivers": "Dan Poulin",
+      "car": "BMW M Hybrid V8"
     }
   ]
 }
