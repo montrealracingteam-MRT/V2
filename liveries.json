@@ -191,8 +191,25 @@
     "category": "lmgt3",
     "model": "Ford Mustang LMGT3",
     "artist": "SDL",
-    "cover": "",
-    "photos": []
+    "cover": "images/liveries/ford-mustang-lmgt3/cover-cover-1797724444800.jpg",
+    "photos": [
+      "images/liveries/ford-mustang-lmgt3/cover-cover-1797724444800.jpg",
+      "images/liveries/ford-mustang-lmgt3/photo-1797724452905-447.jpg",
+      "images/liveries/ford-mustang-lmgt3/photo-1797724452980-194.jpg",
+      "images/liveries/ford-mustang-lmgt3/photo-1797724453089-961.jpg"
+    ],
+    "description": "",
+    "palmares": "",
+    "specs": {
+      "moteur": "5.4 V8 N/A",
+      "puissance": "550 bhp",
+      "poids": "1329 kg",
+      "transmission": "séquentielle à 6 vitesses",
+      "longueur": "",
+      "largeur": "",
+      "hauteur": "",
+      "resultat": ""
+    }
   },
   {
     "id": "mclaren-720s-lmgt3-evo",
